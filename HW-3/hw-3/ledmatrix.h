@@ -10,7 +10,7 @@ namespace hw3
      * @param registr регистр
      * @param bit номер бита
      */
-    static inline void setb(volatile uint8_t& registr, uint8_t bit) 
+    inline void setb(volatile uint8_t& registr, uint8_t bit) 
     {
         registr |= (1U << bit);
     }
@@ -20,7 +20,7 @@ namespace hw3
      * @param registr регистр
      * @param bit номер бита
      */
-    static inline void clrb(volatile uint8_t& registr, uint8_t bit)
+    inline void clrb(volatile uint8_t& registr, uint8_t bit)
     {
         registr &= ~(1U << bit);
     }
