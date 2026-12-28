@@ -32,20 +32,7 @@ void loop()
     int raw = analogRead(SENSOR_PIN);
     float filtered_value = filter.filter_step(raw, DT);
     float scaled_value = hw2::map_constrained<float>(filtered_value, min_value, max_value, 0.0, 10.0);
-    uint16_t scaled_value_int = static_cast<uint16_t>(scaled_value);
-
-    if (scaled_value_int <= 4)
-    {
-        hw3::load_progmem_frame(hw3::frame_buf, hw3::frame_grumpy, hw3::NUM_LEDS);
-    }
-    else if (scaled_value_int >= 5 && scaled_value_int <= 7)
-    {
-        hw3::load_progmem_frame(hw3::frame_buf, hw3::frame_normal, hw3::NUM_LEDS);
-    }
-    else
-    {
-        hw3::load_progmem_frame(hw3::frame_buf, hw3::frame_funny, hw3::NUM_LEDS);
-    }
-    hw3::print_frame(hw3::frame_buf);
+    uint16_t scaled_value_int = static_cast<uint16_t>(scaled_value);    
     _delay_ms(50);
+    hw3::print_frame(hw3::lighting_level(hw3::frame_buf, scaled_value_int));
 }
